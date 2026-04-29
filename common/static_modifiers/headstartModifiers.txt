@@ -1,0 +1,26 @@
+headstartAIDynamicModifier = {
+	station_gatherers_produces_mult = -0.01
+	station_researchers_produces_mult = -0.01
+	pop_bonus_workforce_mult = -0.01
+	country_naval_cap_mult = -0.01
+	ships_upkeep_mult = 0.004
+	starbase_shipyard_build_cost_mult = 0.004
+	pop_resettlement_cost_mult = 0.01
+	planet_stability_add = -0.2
+	country_resource_max_add = -100
+	planet_resettlement_unemployed_mult = -0.01
+	planet_resettlement_unemployed_destination_mult = -0.01
+	difficulty_modifier_mult = -0.01 # Only active with Difficulty Adjusted AI Modifiers setting
+
+	ship_weapon_damage = -0.01
+	ship_hull_mult = -0.01
+	ship_armor_mult = -0.01
+	ship_shield_mult = -0.01
+}
+
+headstartAIStaticModifier = {
+	ship_weapon_damage = 1
+	ship_hull_mult = 1
+	ship_armor_mult = 1
+	ship_shield_mult = 1
+}
