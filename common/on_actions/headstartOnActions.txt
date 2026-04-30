@@ -1,0 +1,17 @@
+on_game_start = {
+	events = {
+		headstart.00
+	}
+}
+
+on_game_start_country = {
+	events = {
+		headstart.01
+	}
+
+}
+on_yearly_pulse_country = {
+	events = {
+		headstart.01
+	}
+}

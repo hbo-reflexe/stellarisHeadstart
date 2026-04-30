@@ -1,0 +1,126 @@
+namespace = headstart
+
+
+country_event = {
+	id = headstart.01
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { is_variable_set = yearOfBirth }
+			}
+			set_variable = { which = yearOfBirth value = trigger:years_passed }
+		}
+		if = {
+			limit = {
+				is_ai = yes 
+				NOT = { has_modifier = headstartAIStaticModifier }
+			}
+			add_modifier = {
+				modifier = headstartAIStaticModifier
+			}
+		}
+		remove_modifier = headstartAIDynamicModifier
+		remove_modifier = headstartInfluenceModifier
+		remove_modifier = headstartInfluenceModifierGenocidal
+
+		if = {
+			limit = {
+				NOR = {
+					has_valid_civic = civic_fanatic_purifiers
+   					has_valid_civic = civic_machine_terminator
+   					has_valid_civic = civic_hive_devouring_swarm
+				}
+			}
+			set_variable = { which = timeFactor value = yearOfBirth }
+			multiply_variable = { which = timeFactor value = 4 }
+			change_variable = { which = timeFactor value = trigger:years_passed }
+			subtract_variable = { which = timeFactor value = 2000 }
+			if = {
+				limit = { check_variable = { which = timeFactor value < 0 }}
+				if = {
+					limit = {check_variable = { which = timeFactor value < -1000 }}
+					set_variable = { which = timeFactor value = -1000 }
+				}
+				divide_variable = { which = timeFactor value = 5 }
+				add_modifier = {
+					modifier = headstartInfluenceModifier
+					multiplier = timeFactor
+				}
+				if = {
+					limit = { is_ai = yes }
+					divide_variable = { which = timeFactor value = 2 }
+					add_modifier = {
+						modifier = headstartAIDynamicModifier
+						multiplier = timeFactor
+					}
+				}
+		
+			}
+			clear_variable = timeFactor
+		}
+		if = {
+			limit = {
+				OR = {
+					has_valid_civic = civic_fanatic_purifiers
+   					has_valid_civic = civic_machine_terminator
+   					has_valid_civic = civic_hive_devouring_swarm
+				}
+			}
+			set_variable = { which = timeFactor value = yearOfBirth }
+			multiply_variable = { which = timeFactor value = 2 }
+			change_variable = { which = timeFactor value = trigger:years_passed }
+			subtract_variable = { which = timeFactor value = 1000 }
+			if = {
+				limit = { check_variable = { which = timeFactor value < 0 }}
+				if = {
+					limit = {check_variable = { which = timeFactor value < -1000 }}
+					set_variable = { which = timeFactor value = -1000 }
+				}
+				if = {
+					limit = { is_ai = yes }
+					divide_variable = { which = timeFactor value = 10 }
+					add_modifier = {
+						modifier = headstartAIDynamicModifier
+						multiplier = timeFactor
+					}
+				}
+			}
+			set_variable = { which = influenceFactor value = 30 }
+			if = {
+				limit = {
+					OR = {
+						has_valid_civic = civic_machine_terminator
+   						has_valid_civic = civic_hive_devouring_swarm
+					}
+				}
+				change_variable = { which = influenceFactor value = 20 }
+			}
+			add_modifier = {
+				modifier = headstartInfluenceModifierGenocidal
+				multiplier = influenceFactor
+			}
+			clear_variable = timeFactor
+			clear_variable = influenceFactor
+		}
+	}
+}
+
+event = {
+	id = headstart.00
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		every_species = {
+			change_species_characteristics = {
+				gender = female
+				can_change_leader = Y
+			}
+		}
+	}
+}
